@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locket Gold Studio — Noel Edition</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-theme="noel-2026">
+  <header class="topbar">
+    <div class="brand">🎄 Locket Gold Studio</div>
+    <div class="actions">
+      <button id="musicBtn" type="button">♪ Nhạc Noel: Tắt</button>
+      <a class="zalo-btn" href="https://zalo.me/0359258768" target="_blank" rel="noreferrer">Zalo 0359258768</a>
+      <button id="openAdminBtn" type="button">Admin</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Nâng Cấp Locket Gold — Bản Giáng Sinh</h1>
+      <p>Không đụng iCloud · Chỉ cần @username · Bấm màn hình để bắn tim &amp; tuyết</p>
+      <div class="lookup-row">
+        <input id="usernameInput" placeholder="Nhập @username hoặc link locket.cam" />
+        <button id="lookupBtn" type="button">Tra cứu</button>
+      </div>
+      <div id="lookupResult" class="muted"></div>
+      <div id="plansGrid" class="plans"></div>
+      <div id="checkoutResult" class="card hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>Trung tâm tùy chỉnh Locket (Admin / Quản lý nick)</h2>
+      <p class="muted">Đăng nhập Admin ở góc trên rồi nhập username nick cần chỉnh để gọi trực tiếp API bot.</p>
+      <div class="lookup-row">
+        <input id="targetUserInput" placeholder="Username nick cần chỉnh (vd: ten_locket)" />
+      </div>
+      <div class="tabs" id="customTabs">
+        <button data-tab="notes" class="active" type="button">Ghi chú &amp; Tuyết</button>
+        <button data-tab="apps" type="button">6 App VIP</button>
+        <button data-tab="prefs" type="button">Cá nhân hóa &amp; Preview</button>
+        <button data-tab="music" type="button">Đĩa nhạc</button>
+        <button data-tab="diag" type="button">DNS &amp; Chẩn đoán</button>
+      </div>
+      <div id="tabBody" class="tab-body"></div>
+      <pre id="botOutput" class="output"></pre>
+    </section>
+
+    <section id="adminPanel" class="card hidden">
+      <h2>Đăng nhập Admin</h2>
+      <div id="adminLogin">
+        <input id="adminUser" placeholder="Tài khoản" />
+        <input id="adminPass" type="password" placeholder="Mật khẩu" />
+        <button id="adminLoginBtn" type="button">Đăng nhập</button>
+      </div>
+      <div id="adminDashboard" class="hidden">
+        <p id="walletInfo"></p>
+        <label class="inline"><input type="checkbox" id="maintenanceToggle" /> Bật bảo trì</label>
+        <input id="musicUrlInput" placeholder="Link MP3/OGG nhạc lễ hội" />
+        <button id="saveConfigBtn" type="button">Lưu cấu hình</button>
+        <h3>Đơn hàng gần đây</h3>
+        <div id="ordersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="festiveAudio" loop></audio>
+  <script src="/app.js"></script>
+</body>
+</html>
