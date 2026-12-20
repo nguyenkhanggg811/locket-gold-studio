@@ -7,8 +7,17 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body data-theme="noel-2026">
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
   <header class="topbar">
     <div class="brand">🎄 Locket Gold Studio</div>
+    <nav class="nav-links">
+      <a href="#features">Đặc quyền</a>
+      <a href="#frames">Kho Khung</a>
+      <a href="#pricing">Bảng giá</a>
+      <a href="#customize">Tùy chỉnh</a>
+      <a href="#faq">FAQ</a>
+    </nav>
     <div class="actions">
       <button id="musicBtn" type="button">♪ Nhạc Noel: Tắt</button>
       <a class="zalo-btn" href="https://zalo.me/0359258768" target="_blank" rel="noreferrer">Zalo 0359258768</a>
@@ -18,47 +27,113 @@
 
   <main class="container">
     <section class="hero">
-      <h1>Nâng Cấp Locket Gold — Bản Giáng Sinh</h1>
-      <p>Không đụng iCloud · Chỉ cần @username · Bấm màn hình để bắn tim &amp; tuyết</p>
-      <div class="lookup-row">
-        <input id="usernameInput" placeholder="Nhập @username hoặc link locket.cam" />
-        <button id="lookupBtn" type="button">Tra cứu</button>
+      <div class="hero-copy">
+        <span class="pill">Noel Edition · Không đụng iCloud</span>
+        <h1>Nâng Cấp Locket Gold, Dùng Ngay Trên Điện Thoại</h1>
+        <p>Chỉ cần <strong>@username</strong>, cài hồ sơ DNS qua Safari trong 1 phút. Bấm vào màn hình để bắn tim &amp; tuyết.</p>
+        <div class="lookup-box">
+          <input id="usernameInput" placeholder="Nhập @username hoặc link locket.cam" />
+          <button id="lookupBtn" type="button">Tra cứu</button>
+        </div>
+        <div id="lookupResult" class="muted"></div>
+        <div class="stats">
+          <div><strong>150+</strong><span>Khung Photobooth</span></div>
+          <div><strong>6 / 19</strong><span>App VIP (API 6 · Demo 19)</span></div>
+          <div><strong>99.9%</strong><span>Kích hoạt</span></div>
+        </div>
       </div>
-      <div id="lookupResult" class="muted"></div>
-      <div id="plansGrid" class="plans"></div>
-      <div id="checkoutResult" class="card hidden"></div>
+
+      <div class="iphone-mock">
+        <div class="notch"></div>
+        <div class="mock-card">
+          <div class="mock-top"><span>👑 GOLD VIP</span><span id="privacyBadge">Tất cả bạn bè</span></div>
+          <div class="mock-photo">🎄 Moment Noel 2026</div>
+          <div class="privacy-switch">
+            <button type="button" data-privacy="Riêng tư">Riêng tư</button>
+            <button type="button" data-privacy="Tất cả bạn bè" class="active">Bạn bè</button>
+            <button type="button" data-privacy="Chọn bạn">Chọn bạn</button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Trung tâm tùy chỉnh Locket (Admin / Quản lý nick)</h2>
-      <p class="muted">Đăng nhập Admin ở góc trên rồi nhập username nick cần chỉnh để gọi trực tiếp API bot.</p>
-      <div class="lookup-row">
-        <input id="targetUserInput" placeholder="Username nick cần chỉnh (vd: ten_locket)" />
+    <section id="features" class="section">
+      <h2>3 Bước Kích Hoạt &amp; Đặc Quyền</h2>
+      <div class="grid-3">
+        <div class="card"><strong>01. Nhập @username</strong><p>Tra cứu nick &amp; chọn gói 0đ / 49k / 89k.</p></div>
+        <div class="card"><strong>02. Cài DNS Safari</strong><p>Tải hồ sơ cấu hình &amp; bật tin cậy chứng nhận.</p></div>
+        <div class="card"><strong>03. Mở Locket</strong><p>Dùng khung, ghi chú tuyết rơi &amp; tùy biến trực tiếp.</p></div>
       </div>
-      <div class="tabs" id="customTabs">
-        <button data-tab="notes" class="active" type="button">Ghi chú &amp; Tuyết</button>
-        <button data-tab="apps" type="button">6 App VIP</button>
-        <button data-tab="prefs" type="button">Cá nhân hóa &amp; Preview</button>
-        <button data-tab="music" type="button">Đĩa nhạc</button>
-        <button data-tab="diag" type="button">DNS &amp; Chẩn đoán</button>
+      <div class="card" style="margin-top:14px">
+        <div class="muted">Mô phỏng 19 App VIP (hiển thị tham khảo; công tắc bật/tắt thật của API v1.4 nằm ở tab 6 App VIP):</div>
+        <div id="demoAppsGrid" class="chips"></div>
       </div>
-      <div id="tabBody" class="tab-body"></div>
-      <pre id="botOutput" class="output"></pre>
     </section>
 
-    <section id="adminPanel" class="card hidden">
-      <h2>Đăng nhập Admin</h2>
+    <section id="frames" class="section">
+      <div class="section-head">
+        <h2>Kho Khung Photobooth &amp; Filter AI</h2>
+        <div class="lookup-box">
+          <input id="frameSearch" placeholder="Tìm khung..." />
+          <select id="frameCat">
+            <option value="all">Tất cả</option>
+            <option value="noel">Giáng Sinh</option>
+            <option value="trend">Hot Trend</option>
+            <option value="ai">AI Studio</option>
+          </select>
+        </div>
+      </div>
+      <div id="framesGrid" class="grid-4"></div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>Bảng Giá Nâng Cấp</h2>
+      <div id="plansGrid" class="grid-3"></div>
+      <div id="checkoutResult" class="card hidden" style="margin-top:16px"></div>
+    </section>
+
+    <section id="customize" class="section">
+      <div class="card">
+        <h2>Trung Tâm Tùy Chỉnh Locket (API v1.4)</h2>
+        <div class="lookup-box">
+          <input id="targetUserInput" placeholder="Username nick cần chỉnh (vd: ten_locket)" />
+        </div>
+        <div id="customTabs" class="tabs">
+          <button data-tab="notes" class="active" type="button">Ghi chú &amp; Tuyết</button>
+          <button data-tab="frames" type="button">Khung riêng</button>
+          <button data-tab="apps" type="button">6 App VIP</button>
+          <button data-tab="prefs" type="button">Cá nhân hóa</button>
+          <button data-tab="widgets" type="button">Widget 7 ngày</button>
+          <button data-tab="music" type="button">Đĩa nhạc</button>
+          <button data-tab="diag" type="button">DNS &amp; Chẩn đoán</button>
+        </div>
+        <div id="tabBody"></div>
+        <pre id="botOutput" class="output"></pre>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>Câu Hỏi Thường Gặp</h2>
+      <div id="faqList" class="faq"></div>
+    </section>
+
+    <section id="adminPanel" class="card hidden" style="margin-top:24px">
+      <h2>Quản Trị Locket Gold Studio</h2>
       <div id="adminLogin">
-        <input id="adminUser" placeholder="Tài khoản" />
-        <input id="adminPass" type="password" placeholder="Mật khẩu" />
-        <button id="adminLoginBtn" type="button">Đăng nhập</button>
+        <div class="lookup-box">
+          <input id="adminUser" placeholder="Tài khoản Admin" />
+          <input id="adminPass" type="password" placeholder="Mật khẩu" />
+          <button id="adminLoginBtn" type="button">Đăng nhập</button>
+        </div>
       </div>
       <div id="adminDashboard" class="hidden">
-        <p id="walletInfo"></p>
-        <label class="inline"><input type="checkbox" id="maintenanceToggle" /> Bật bảo trì</label>
-        <input id="musicUrlInput" placeholder="Link MP3/OGG nhạc lễ hội" />
-        <button id="saveConfigBtn" type="button">Lưu cấu hình</button>
-        <h3>Đơn hàng gần đây</h3>
+        <pre id="walletInfo" class="output"></pre>
+        <div class="lookup-box">
+          <label class="inline"><input type="checkbox" id="maintenanceToggle" /> Bảo trì</label>
+          <input id="musicUrlInput" placeholder="Link MP3/OGG nhạc lễ hội" />
+          <button id="saveConfigBtn" type="button">Lưu cấu hình</button>
+        </div>
+        <h3>Danh sách đơn hàng</h3>
         <div id="ordersList"></div>
       </div>
     </section>
